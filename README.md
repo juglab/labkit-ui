@@ -1,4 +1,4 @@
-[![](https://github.com/juglab/labkit-ui/actions/workflows/build-main.yml/badge.svg)](https://github.com/juglab/labkit-ui/actions/workflows/build-main.yml)
+[![Build Status](https://github.com/juglab/labkit-ui/actions/workflows/build.yml/badge.svg)](https://github.com/juglab/labkit-ui/actions/workflows/build.yml)
 
 # Labkit (UI)
 
