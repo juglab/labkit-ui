@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.scijava</groupId>
 		<artifactId>pom-scijava</artifactId>
-		<version>38.0.1</version>
+		<version>45.1.0</version>
 	</parent>
 
 	<groupId>sc.fiji</groupId>
@@ -42,19 +42,30 @@
 				<role>founder</role>
 			</roles>
 		</developer>
+		<developer>
+			<id>ctrueden</id>
+			<name>Curtis Rueden</name>
+			<url>https://imagej.net/people/ctrueden</url>
+			<roles>
+				<role>maintainer</role>
+			</roles>
+		</developer>
 	</developers>
 	<contributors>
 		<contributor>
 			<name>Tobias Pietzsch</name>
 			<url>https://imagej.net/people/tpietzsch</url>
+			<properties><id>tpietzsch</id></properties>
 		</contributor>
 		<contributor>
 			<name>Deborah Schmidt</name>
 			<url>https://imagej.net/people/frauzufall</url>
+			<properties><id>frauzufall</id></properties>
 		</contributor>
 		<contributor>
 			<name>Philipp Hanslovsky</name>
 			<url>https://imagej.net/people/hanslovsky</url>
+			<properties><id>hanslovsky</id></properties>
 		</contributor>
 	</contributors>
 
@@ -88,14 +99,12 @@
 		<!-- NB: Deploy releases to the SciJava Maven repository. -->
 		<releaseProfiles>sign,deploy-to-scijava</releaseProfiles>
 
-		<imglib2.version>7.1.0</imglib2.version>
-		<imglib2-realtransform.version>4.0.3</imglib2-realtransform.version>
-		<imglib2-roi.version>0.15.0</imglib2-roi.version>
-		<imglib2-cache.version>1.0.0-beta-18</imglib2-cache.version>
-		<imglib2-algorithm.version>0.15.3</imglib2-algorithm.version>
-		<bigdataviewer-core.version>10.6.0</bigdataviewer-core.version>
-		<labkit-pixel-classification.version>0.1.18</labkit-pixel-classification.version>
-		<spim_data.version>2.3.4</spim_data.version>
+		<!--
+		NB: Avoid javadoc build failures of the form:
+		Unable to derive module descriptor for Anisotropic_Diffusion_2D-2.0.1.jar:
+		Anisotropic.Diffusion.2D: Invalid module name: '2D' is not a Java identifier
+		-->
+		<legacyMode>true</legacyMode>
 	</properties>
 
 	<dependencies>
@@ -214,6 +223,10 @@
 			<artifactId>scifio</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>com.fasterxml.jackson.dataformat</groupId>
 			<artifactId>jackson-dataformat-yaml</artifactId>
 		</dependency>
@@ -232,11 +245,14 @@
 			<artifactId>jmh-core</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<!-- NOTE: Needed for benchmarks. -->
 		<dependency>
 			<groupId>org.openjdk.jmh</groupId>
 			<artifactId>jmh-generator-annprocess</artifactId>
 			<scope>test</scope>
 		</dependency>
+
 		<dependency>
 			<groupId>net.imagej</groupId>
 			<artifactId>imagej</artifactId>
@@ -252,6 +268,13 @@
 			<artifactId>ij1-patcher</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>commons-lang</groupId>
+			<artifactId>commons-lang</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- NOTE: Needed for Weka's CLIJ2 support. -->
 		<dependency>
 			<groupId>net.haesleinhuepf</groupId>
 			<artifactId>clij2_</artifactId>
